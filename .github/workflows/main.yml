@@ -1,0 +1,22 @@
+name: Build ETS2 1.62 Adaptive LKA DLL
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cpp_plugin/**'
+
+jobs:
+  build-windows-dll:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake (x64)
+        run: cmake -S cpp_plugin -B build -A x64
+      - name: Build Release DLL
+        run: cmake --build build --config Release
+      - name: Upload Compiled ETS2 DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: ets2la_adaptive_lka_win64
+          path: build/Release/ets2la_adaptive_lka.dll
